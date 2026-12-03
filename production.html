@@ -339,8 +339,14 @@ ul,ol{margin:0;padding:0;list-style:none}
 .company-table tr:last-child th,.company-table tr:last-child td{border-bottom:0}
 .company-table th{width:32%;background:var(--main-soft);color:var(--main);font-weight:700;white-space:nowrap}
 .company-map{flex:1;display:flex;flex-direction:column;gap:12px}
-.company-map-frame{flex:1;min-height:300px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--bg-alt)}
-.company-map-frame iframe{display:block;width:100%;height:100%;min-height:300px;border:0}
+.company-map-frame{position:relative;isolation:isolate;flex:1;min-height:300px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--bg-alt)}
+/* 地図は白黒にしてから紺を重ね、サイトの色にそろえる。動かせない「絵」として見せ、詳しくはGoogleマップで開いてもらう */
+.company-map-frame iframe{display:block;width:100%;height:100%;min-height:300px;border:0;filter:grayscale(1) contrast(1.05) brightness(1.03);pointer-events:none}
+.company-map-frame::after{content:"";position:absolute;inset:0;z-index:1;background:var(--main);mix-blend-mode:color;pointer-events:none}
+.company-map-pin{position:absolute;left:50%;top:50%;z-index:2;width:34px;height:44px;transform:translate(-50%,-100%);filter:drop-shadow(0 4px 6px rgba(20,40,63,.3));pointer-events:none}
+.company-map-pin path{fill:var(--accent);stroke:#fff;stroke-width:2.5}
+.company-map-pin circle{fill:#fff}
+.company-map-cover{position:absolute;inset:0;z-index:3}
 .company-map-link{align-self:flex-end;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--main);text-decoration:none}
 .company-map-link svg{width:18px;height:18px}
 .company-map-link:hover{color:var(--accent)}
@@ -1043,7 +1049,9 @@ ul,ol{margin:0;padding:0;list-style:none}
       <div class="reveal">
         <div class="company-map">
           <div class="company-map-frame">
-            <iframe src="https://maps.google.com/maps?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E8%97%A4%E6%B2%A2%E5%B8%82%E5%9F%8E%E5%8D%975-3-36&amp;z=16&amp;hl=ja&amp;output=embed" title="トータルリフォーム湘南の所在地（神奈川県藤沢市城南5-3-36）の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <iframe src="https://maps.google.com/maps?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E8%97%A4%E6%B2%A2%E5%B8%82%E5%9F%8E%E5%8D%975-3-36&amp;z=16&amp;hl=ja&amp;output=embed" title="トータルリフォーム湘南の所在地（神奈川県藤沢市城南5-3-36）の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe>
+            <svg class="company-map-pin" viewBox="0 0 34 44" aria-hidden="true"><path d="M17 43S2 27.5 2 16a15 15 0 0 1 30 0C32 27.5 17 43 17 43z"/><circle cx="17" cy="16" r="5.5"/></svg>
+            <a class="company-map-cover" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E8%97%A4%E6%B2%A2%E5%B8%82%E5%9F%8E%E5%8D%975-3-36" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
           </div>
           <a class="company-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E8%97%A4%E6%B2%A2%E5%B8%82%E5%9F%8E%E5%8D%975-3-36" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
