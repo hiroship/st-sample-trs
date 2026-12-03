@@ -365,6 +365,38 @@ ul,ol{margin:0;padding:0;list-style:none}
 .contact .photo-note{text-align:center;color:rgba(255,255,255,.65)}
 @media (min-width:640px){.contact-actions{grid-template-columns:auto auto}}
 
+/* ---------- 問い合わせフォーム ---------- */
+.cform{margin-top:34px;background:#fff;color:var(--ink);text-align:left;border-radius:16px;padding:28px 20px;box-shadow:0 18px 44px rgba(10,24,40,.25)}
+.cform-grid{display:grid;gap:18px}
+.cform-field label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--main);margin-bottom:8px}
+.cform-field .req,.cform-field .opt{font-size:11px;font-weight:700;line-height:1;padding:4px 7px;border-radius:4px}
+.cform-field .req{background:var(--accent);color:#fff}
+.cform-field .opt{background:var(--bg-alt);color:var(--muted);border:1px solid var(--line)}
+.cform input:not([type=checkbox]),.cform select,.cform textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid #C9D2DE;border-radius:var(--radius);padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+.cform textarea{resize:vertical;min-height:150px;line-height:1.7}
+.cform select{appearance:none;-webkit-appearance:none;padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F3A5F' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/16px}
+.cform ::placeholder{color:#9AA5B4}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,111,168,.18)}
+.cform .is-invalid{border-color:#C0392B!important;box-shadow:0 0 0 3px rgba(192,57,43,.12)!important}
+.cform-err{display:block;margin-top:6px;font-size:13px;color:#C0392B}
+.cform-trap{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.cform-privacy{margin-top:20px;font-size:13px;color:var(--muted)}
+.cform-submit{margin-top:16px;width:100%;padding:17px 26px;font-size:16px;border:0;cursor:pointer;font-family:inherit}
+.cform-submit[disabled]{opacity:.6;cursor:wait}
+.cform-status{margin-top:14px;font-size:14px;line-height:1.7;border-radius:var(--radius)}
+.cform-status:empty{display:none}
+.cform-status.is-ok{padding:14px 16px;background:#E8F5EC;color:#1E6B3A}
+.cform-status.is-ng{padding:14px 16px;background:#FCEDEB;color:#A93226}
+.contact-or{margin-top:40px;font-size:14px;color:rgba(255,255,255,.85)}
+.contact-or+.contact-actions{margin-top:16px}
+@media (min-width:640px){
+  .cform{padding:40px 40px 36px}
+  .cform-grid{grid-template-columns:1fr 1fr;gap:20px 22px}
+  .cform-wide{grid-column:1/-1}
+  .cform-submit{width:auto;min-width:280px;display:flex;margin-inline:auto}
+  .cform-privacy{text-align:center}
+}
+
 /* ---------- Footer ---------- */
 .footer{background:var(--main-deep);color:rgba(255,255,255,.8);padding:56px 0 28px}
 .footer-top{display:grid;gap:28px}
@@ -983,7 +1015,7 @@ ul,ol{margin:0;padding:0;list-style:none}
       </details>
       <details>
         <summary><span class="q" aria-hidden="true">Q</span><span>問い合わせはどうすればいいですか？</span><span class="toggle" aria-hidden="true"></span></summary>
-        <div class="faq-body"><span class="a" aria-hidden="true">A</span><p>InstagramのDMからお問い合わせください。このページの「DMで相談する」ボタンから送ることができます。</p></div>
+        <div class="faq-body"><span class="a" aria-hidden="true">A</span><p>このページの<a href="#contact">お問い合わせフォーム</a>からお送りください。InstagramのDMでも受け付けています。</p></div>
       </details>
     </div>
   </div>
@@ -1004,7 +1036,7 @@ ul,ol{margin:0;padding:0;list-style:none}
           <tr><th scope="row">営業時間</th><td>9:00〜19:00</td></tr>
           <tr><th scope="row">定休日</th><td>日曜日</td></tr>
           <tr><th scope="row">所在地</th><td>神奈川県藤沢市城南5-3-36</td></tr>
-          <tr><th scope="row">お問い合わせ</th><td><a href="https://www.instagram.com/total_reform_shonan/" target="_blank" rel="noopener">Instagram（@total_reform_shonan）</a></td></tr>
+          <tr><th scope="row">お問い合わせ</th><td><a href="#contact">お問い合わせフォーム</a>／<a href="https://www.instagram.com/total_reform_shonan/" target="_blank" rel="noopener">Instagram（@total_reform_shonan）</a></td></tr>
         </tbody>
       </table>
       <div class="reveal">
@@ -1024,8 +1056,57 @@ ul,ol{margin:0;padding:0;list-style:none}
   <div class="container">
     <div class="contact-box reveal">
       <p class="en-label">CONTACT</p>
-      <h2 id="contact-title">ご相談はInstagramのDMから</h2>
+      <h2 id="contact-title">ご相談・お見積もりのご依頼</h2>
       <p class="lead">原状回復、リフォーム、リノベーション、再販リフォーム、外壁塗装、解体工事。<br>物件の種類やご相談内容を、お気軽にお送りください。</p>
+
+      <form class="cform" id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="">
+        <input type="hidden" name="subject" value="【ホームページ】お問い合わせが届きました">
+        <input type="hidden" name="from_name" value="トータルリフォーム湘南 ホームページ">
+        <input type="checkbox" name="botcheck" class="cform-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="cform-grid">
+          <div class="cform-field">
+            <label for="cf-name">お名前<span class="req">必須</span></label>
+            <input id="cf-name" name="お名前" type="text" autocomplete="name" required>
+          </div>
+          <div class="cform-field">
+            <label for="cf-email">メールアドレス<span class="req">必須</span></label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+          </div>
+          <div class="cform-field">
+            <label for="cf-tel">電話番号<span class="opt">任意</span></label>
+            <input id="cf-tel" name="電話番号" type="tel" autocomplete="tel" inputmode="tel">
+          </div>
+          <div class="cform-field">
+            <label for="cf-kind">ご相談の種類<span class="req">必須</span></label>
+            <select id="cf-kind" name="ご相談の種類" required>
+              <option value="">選んでください</option>
+              <option>原状回復</option>
+              <option>リフォーム</option>
+              <option>リノベーション</option>
+              <option>再販リフォーム</option>
+              <option>外壁塗装</option>
+              <option>解体工事</option>
+              <option>その他・まだ決まっていない</option>
+            </select>
+          </div>
+          <div class="cform-field cform-wide">
+            <label for="cf-addr">物件の所在地<span class="opt">任意</span></label>
+            <input id="cf-addr" name="物件の所在地" type="text" placeholder="例：藤沢市〇〇（市区町村までで大丈夫です）">
+          </div>
+          <div class="cform-field cform-wide">
+            <label for="cf-msg">ご相談内容<span class="req">必須</span></label>
+            <textarea id="cf-msg" name="ご相談内容" rows="6" required placeholder="物件の種類（戸建て・マンション・アパートなど）、広さ、ご希望の時期などをお書きください。"></textarea>
+          </div>
+        </div>
+
+        <p class="cform-privacy">いただいた情報は、ご相談への返信とお見積もりのためだけに使います。</p>
+        <button class="btn btn-accent cform-submit" type="submit">送信する</button>
+        <p class="cform-status" id="cformStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="contact-or">InstagramのDMでもご相談いただけます</p>
       <div class="contact-actions">
         <a class="btn btn-light" href="https://ig.me/m/total_reform_shonan" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.1A8.5 8.5 0 1 1 21 12z"/></svg>
@@ -1114,6 +1195,74 @@ ul,ol{margin:0;padding:0;list-style:none}
     entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('is-in');io.unobserve(en.target)}});
   },{rootMargin:'0px 0px -8% 0px',threshold:.08});
   els.forEach(function(el){io.observe(el)});
+})();
+</script>
+
+<script>
+/* 問い合わせフォーム：Web3Forms 経由で total.reform.shonan.sales@gmail.com に届く */
+(function(){
+  /* Web3Forms で発行したアクセスキーをここに入れる（空のあいだは送信しない） */
+  var ACCESS_KEY = '';
+
+  var form = document.getElementById('contactForm');
+  if (!form) return;
+  var status = document.getElementById('cformStatus');
+  var submit = form.querySelector('.cform-submit');
+  form.elements['access_key'].value = ACCESS_KEY;
+
+  function setStatus(msg, ok){ status.textContent = msg; status.className = 'cform-status ' + (ok ? 'is-ok' : 'is-ng'); }
+  function clearErr(el){
+    el.classList.remove('is-invalid'); el.removeAttribute('aria-invalid');
+    var e = el.parentNode.querySelector('.cform-err'); if (e) e.remove();
+  }
+  function showErr(el, msg){
+    clearErr(el);
+    el.classList.add('is-invalid'); el.setAttribute('aria-invalid', 'true');
+    var e = document.createElement('span'); e.className = 'cform-err'; e.id = el.id + '-err'; e.textContent = msg;
+    el.setAttribute('aria-describedby', e.id);
+    el.parentNode.appendChild(e);
+  }
+  function check(el){
+    var v = el.value.trim();
+    if (el.required && !v) { showErr(el, el.tagName === 'SELECT' ? '選んでください。' : '入力してください。'); return false; }
+    if (el.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { showErr(el, 'メールアドレスの形を確かめてください。'); return false; }
+    clearErr(el); return true;
+  }
+  var fields = form.querySelectorAll('input[id], select, textarea');
+  Array.prototype.forEach.call(fields, function(el){
+    el.addEventListener('blur', function(){ if (el.classList.contains('is-invalid') || el.value) check(el); });
+    el.addEventListener('input', function(){ if (el.classList.contains('is-invalid')) check(el); });
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var first = null;
+    Array.prototype.forEach.call(fields, function(el){ if (!check(el) && !first) first = el; });
+    if (first) { first.focus(); setStatus('入力が足りない項目があります。赤い枠の項目をご確認ください。', false); return; }
+    if (form.elements['botcheck'].checked) return;
+    if (!ACCESS_KEY) { setStatus('フォームは準備中です。お手数ですが、InstagramのDMからご連絡ください。', false); return; }
+
+    var data = {};
+    new FormData(form).forEach(function(v, k){ data[k] = v; });
+    submit.disabled = true; submit.textContent = '送信しています…';
+    status.textContent = ''; status.className = 'cform-status';
+
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { ok: r.ok && j.success, j: j }; }); })
+      .then(function(res){
+        if (res.ok) {
+          form.reset();
+          setStatus('送信しました。ありがとうございます。内容を確認のうえ、ご入力のメールアドレスにご連絡します。', true);
+        } else {
+          setStatus('送信できませんでした。時間をおいてもう一度お試しいただくか、InstagramのDMからご連絡ください。', false);
+        }
+      })
+      .catch(function(){ setStatus('通信がうまくいきませんでした。電波の良い場所でもう一度お試しいただくか、InstagramのDMからご連絡ください。', false); })
+      .then(function(){ submit.disabled = false; submit.textContent = '送信する'; });
+  });
 })();
 </script>
 
