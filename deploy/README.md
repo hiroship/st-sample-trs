@@ -54,7 +54,7 @@ python3 deploy/build.py total-reform-shonan.com
 ## 6. 公開後にやること
 
 - [ ] 問い合わせフォームの `ACCESS_KEY`（`production.html` の中）に Web3Forms のキーを入れ、もう一度 2〜3 をやる。テスト送信が届くか確かめる。
-- [ ] Google Search Console にドメインを登録し、`https://<ドメイン>/sitemap.xml` を送る。
+- [x] Google Search Console にドメインを登録し、`https://<ドメイン>/sitemap.xml` を送る（2026-12-05、DNS の TXT レコードで確認。このレコードは消さない）。
 - [ ] LINE などで URL を送り、写真とタイトルのプレビューが出るか確かめる。
 - [ ] Googleビジネスプロフィールのウェブサイト欄に、新しい URL を入れる。
 - [ ] Instagram のプロフィールのリンクを、新しい URL にする。

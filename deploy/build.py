@@ -53,6 +53,10 @@ def main() -> None:
         (DIST / dst).write_text(text, encoding="utf-8")
         images |= set(re.findall(r'images/[\w.-]+\.(?:jpe?g|png|svg|webp|gif)', text))
 
+    # 404 ページ：ないURLでトップの中身が返る（ソフト404）のを防ぐ
+    shutil.copy2(Path(__file__).resolve().parent / "404.html", DIST / "404.html")
+    images.add("images/logo.jpg")
+
     for img in sorted(images):
         shutil.copy2(ROOT / img, DIST / img)
 
